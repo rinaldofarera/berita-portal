@@ -25,13 +25,17 @@ export function createSupabaseServer(request, cookies) {
       },
       setAll(cookiesToSet) {
         for (const { name, value, options } of cookiesToSet) {
-          cookies.set(name, value, {
-            path: '/',
-            httpOnly: true,
-            sameSite: 'lax',
-            secure: import.meta.env.PROD,
-            ...options
-          });
+          if (!value || options?.maxAge === 0) {
+            cookies.delete(name, { path: options?.path || '/' });
+          } else {
+            cookies.set(name, value, {
+              path: '/',
+              httpOnly: true,
+              sameSite: 'lax',
+              secure: import.meta.env.PROD,
+              ...options
+            });
+          }
         }
       }
     }

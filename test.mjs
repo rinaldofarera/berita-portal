@@ -48,7 +48,15 @@ try {
   const adminRes = await fetch(`${BASE}/admin/users`, { redirect: 'manual' });
   assert.equal(adminRes.status, 302);
 
-  console.log('SEMUA UJI LOKAL LOLOS (5/5)');
+  const logoutRes = await fetch(`${BASE}/api/auth/logout`, {
+    method: 'POST',
+    headers: { Cookie: 'sb-test-auth-token=dummy' }
+  });
+  assert.equal(logoutRes.status, 200);
+  const setCookie = logoutRes.headers.get('set-cookie') || '';
+  assert.match(setCookie, /sb-test-auth-token=(deleted)?;.*1970/);
+
+  console.log('SEMUA UJI LOKAL LOLOS (6/6)');
 } finally {
   if (process.platform === 'win32' && child.pid) {
     try { execSync(`taskkill /pid ${child.pid} /T /F`, { stdio: 'ignore' }); } catch {}

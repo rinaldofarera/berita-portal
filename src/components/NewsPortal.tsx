@@ -82,9 +82,9 @@ export function NewsPortal({
   const popular = articles.slice(0, 5);
 
   async function handleLogout() {
-    await fetch('/api/auth/logout', { method: 'POST' });
+    await fetch('/api/auth/logout', { method: 'POST', credentials: 'include' });
     toast.success('Anda telah keluar.');
-    window.location.reload();
+    window.location.assign('/');
   }
 
   async function handlePublish(e: React.FormEvent) {
