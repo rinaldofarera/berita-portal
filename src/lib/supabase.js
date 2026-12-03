@@ -7,14 +7,14 @@ export const ALLOWED_ROLES = new Set(['user', 'jurnalis', 'admin', 'superadmin']
 const FALLBACK_FILE = path.join(process.cwd(), 'data', 'articles.json');
 
 export function isSupabaseConfigured() {
-  const url = import.meta.env.SUPABASE_URL || process.env.SUPABASE_URL;
-  const key = import.meta.env.SUPABASE_KEY || process.env.SUPABASE_KEY;
+  const url = process.env.SUPABASE_URL || import.meta.env.SUPABASE_URL;
+  const key = process.env.SUPABASE_KEY || import.meta.env.SUPABASE_KEY;
   return Boolean(url && key && !url.includes('kode-proyek-anda'));
 }
 
 export function createSupabaseServer(request, cookies) {
-  const url = import.meta.env.SUPABASE_URL || process.env.SUPABASE_URL;
-  const key = import.meta.env.SUPABASE_KEY || process.env.SUPABASE_KEY;
+  const url = process.env.SUPABASE_URL || import.meta.env.SUPABASE_URL;
+  const key = process.env.SUPABASE_KEY || import.meta.env.SUPABASE_KEY;
   if (!url || !key || url.includes('kode-proyek-anda')) return null;
 
   return createServerClient(url, key, {
