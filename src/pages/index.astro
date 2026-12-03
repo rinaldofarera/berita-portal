@@ -1,0 +1,12 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { NewsPortal } from '@/components/NewsPortal';
+import { getCurrentSession, listArticles } from '@/lib/supabase';
+
+const { supabase, profile } = await getCurrentSession(Astro.request, Astro.cookies);
+const articles = await listArticles(supabase);
+---
+
+<BaseLayout title="Kabar Harian — Portal Berita Terkini">
+  <NewsPortal client:load initialArticles={articles} currentUser={profile} />
+</BaseLayout>

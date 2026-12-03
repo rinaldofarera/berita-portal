@@ -1,0 +1,28 @@
+---
+import '@/styles/global.css';
+import { Toaster } from '@/components/ui/sonner';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Kabar Harian — Portal Berita Terkini',
+  description = 'Portal berita harian dengan sistem role redaksi dan komentar pembaca.'
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+  </head>
+  <body>
+    <slot />
+    <Toaster client:load />
+  </body>
+</html>

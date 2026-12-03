@@ -1,0 +1,20 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { RoleManager } from '@/components/RoleManager';
+import { getCurrentSession } from '@/lib/supabase';
+
+const { supabase, profile } = await getCurrentSession(Astro.request, Astro.cookies);
+
+if (!supabase || !profile || profile.role !== 'superadmin') {
+  return Astro.redirect('/');
+}
+
+const { data: users } = await supabase
+  .from('profiles')
+  .select('id, email, full_name, role, created_at')
+  .order('created_at', { ascending: false });
+---
+
+<BaseLayout title="Kelola Pengguna — Kabar Harian">
+  <RoleManager client:load initialUsers={users || []} currentUserId={profile.id} />
+</BaseLayout>

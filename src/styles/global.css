@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-bookman: "Bookman Old Style", "Bookman", Georgia, "Times New Roman", serif;
+    --bg-page: #fff8fa;
+    --bg-surface: #ffffff;
+    --bg-surface-soft: #fdf2f6;
+    --border-soft: rgba(244, 114, 182, 0.28);
+    --ink-main: #2a0a18;
+    --ink-muted: #6b3d52;
+    --pink-primary: #be185d;
+    --pink-primary-hover: #9d174d;
+  }
+
+  html, body {
+    font-family: var(--font-bookman);
+    background-color: var(--bg-page);
+    color: var(--ink-main);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* Standar container seragam untuk Card, Table, dan Modal */
+.surface-container {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-soft);
+  border-radius: 1rem;
+  box-shadow: 0 4px 20px -4px rgba(190, 24, 93, 0.08);
+}
+
+.surface-header {
+  background-color: var(--bg-surface-soft);
+  border-bottom: 1px solid var(--border-soft);
+}
